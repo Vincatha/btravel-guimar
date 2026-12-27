@@ -41,7 +41,8 @@ ogImagen: "home/og-home.jpg"
           <h2>Próximas salidas de grupo</h2>
           <a href="#salidas">Ver todas</a>
         </div>
-        {%- for v in (viajes | limit(3)) %}
+        {%- for v in viajes %}
+        {%- if v.slug in ["vietnam", "belgica-holanda", "china"] %}
         {%- set p = v.publico %}
         <a class="mini-viaje" href="/viaje-{{ v.slug }}.html">
           <span class="mini-viaje__media">{% foto p.galeria[0], { w: 176, h: 144 } %}</span>
@@ -60,6 +61,7 @@ ogImagen: "home/og-home.jpg"
             </span>
           </span>
         </a>
+        {%- endif %}
         {%- endfor %}
       </div>
 
