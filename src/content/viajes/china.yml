@@ -1,5 +1,5 @@
 orden: 9
-estado: "borrador"
+estado: "publicado"
 fuente:
   documento: "ITINERARIO RUTA AVATAR CHINA 2027.pdf"
   version: "Programa 2027"
@@ -126,7 +126,19 @@ publico:
         dias: "22–23 octubre"
         titulo: "Shanghái y regreso a Tenerife"
         texto: "Descubrimos Pudong, el barrio artístico de Tianzifang y la antigua concesión francesa. Vuelo de madrugada a Madrid y conexión a Tenerife Norte, con llegada prevista el día 23 a las 17:00."
-  galeria: []
+  galeria:
+    - archivo: viajes/china-01.jpg
+      alt: La Gran Muralla China entre montañas y nubes bajo un cielo dorado
+    - archivo: viajes/china-02.jpg
+      alt: Pilares de roca de Zhangjiajie entre la niebla
+    - archivo: viajes/china-03.jpg
+      alt: Puente de piedra con pabellones tradicionales junto al bosque
+    - archivo: viajes/china-04.jpg
+      alt: Pescador con un farol sobre una balsa al atardecer
+    - archivo: viajes/china-05.jpg
+      alt: Calle escalonada con farolillos rojos y fachadas de madera
+    - archivo: viajes/china-06.jpg
+      alt: Los rascacielos de Shanghái y la torre Perla Oriental al atardecer
 privado:
   disponible: false
   aviso: "Solicita a la agencia el itinerario completo, las condiciones y el calendario de pagos."
@@ -141,4 +153,4 @@ privado:
 seo:
   title: "China desde Tenerife · octubre 2027 | B Travel Güímar"
   description: "Subimos entre los pilares de roca de Zhangjiajie en el ascensor Bailong, cruzamos el puente de cristal del Gran Cañón y navegamos entre las casas sobre pilotes de Fenghuang. El viaje empieza en la China imperial de Pekín y termina frente a los rascacielos de Shanghái."
-  og_image: ""
+  og_image: viajes/china-01.jpg
