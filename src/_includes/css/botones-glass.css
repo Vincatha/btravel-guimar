@@ -233,3 +233,25 @@ body .cabecera.scrolled, body .cabecera:has(.cabecera__menu-panel.abierto) {
 .cabecera__menu-btn[aria-expanded=true]::after {
   content: "×"; font: 400 1.75rem/1 var(--font-texto); color: var(--tinta);
 }
+
+/* Cristal de la barra: centro transparente y refracción concentrada en el borde. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (not (prefers-reduced-transparency: reduce)) and (not (prefers-contrast: more)) and (not (forced-colors: active)) {
+    .cabecera {
+      --tinta: #080c12;
+      --vidrio: rgb(255 255 255 / 32%);
+      --desenfoque: saturate(155%) blur(10px) brightness(1.15);
+      --luz: linear-gradient(175deg, #ffffff24, transparent 38%, transparent 76%, #ffffff12);
+      --sombra-vidrio: 0 2px 4px #0718300d, 0 8px 24px #0718301c;
+    }
+    .cabecera .bt-lente {
+      --borde: linear-gradient(#000, #0004 7px, #0004 calc(100% - 7px), #000);
+      -webkit-mask-image: var(--borde);
+      mask-image: var(--borde);
+    }
+    body .cabecera.scrolled {
+      --vidrio: rgb(255 255 255 / 49%);
+      --desenfoque: saturate(160%) blur(14px);
+    }
+  }
+}
