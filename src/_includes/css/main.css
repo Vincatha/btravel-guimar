@@ -345,6 +345,15 @@ a { color: var(--azul-oscuro); }
     linear-gradient(180deg, #141b3c 0%, #1f2a5e 100%);
 }
 .hero-lg__fondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-lg__fondo img[src$="/japon-05.jpg"] { object-position: center bottom; }
+@media (max-width: 900px) {
+  .hero-lg__fondo:has(img[src$="/japon-05.jpg"]) { background: #182b44; }
+  .hero-lg__fondo img[src$="/japon-05.jpg"] {
+    height: min(100%, 720px);
+    object-position: 87% center;
+    mask-image: linear-gradient(black 74%, transparent);
+  }
+}
 .hero-lg__fondo img.es-placeholder { display: none; }   /* aún no hay foto real */
 /* Orbes: fuentes de luz desenfocadas. El cristal necesita algo que refractar,
    así que hay una JUSTO detrás del panel flotante (--3). */
