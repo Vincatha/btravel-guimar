@@ -36,6 +36,67 @@
 
 {%- if page.url == "/" %}{% include "partials/json-ld-agencia.njk" %}{% endif %}
 {%- if viaje and viaje.esPublicado %}{% include "partials/json-ld-viaje.njk" %}{% endif %}
+<style>
+/* B Travel: superficies de navegación y lectura */
+:root{--bt-ink:#182130;--bt-blue:#005cbd;--bt-paper:#f5f6f8;--bt-glass:#f8f9fc;--bt-edge:inset 0 1px 1px #fff,inset 0 -1px 1px #ffffff80,0 1px 2px #12254114,0 10px 36px #15273a18}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--bt-glass:rgba(249,251,255,.68)}}
+html{scroll-padding-top:96px}
+body,body :is(h1,h2,h3,h4,.btn,.mini-viaje__destino,.hero-dato__gr,.faq__pregunta){font-family:-apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif!important}
+body main :is(h1,h2){letter-spacing:-.043em!important;line-height:1.07;font-weight:700;text-wrap:balance}
+body main h3{letter-spacing:-.025em}
+body main :is(.seccion,.ficha-seccion){padding-block:clamp(48px,6.4vw,96px)}
+body :is(.cabecera__barra,.panel-flota,.cabecera__menu-panel,.bt-filters){background:radial-gradient(260px circle at var(--light-x,12%) var(--light-y,0%),#ffffff50,transparent),var(--bt-glass)!important;-webkit-backdrop-filter:blur(26px) saturate(155%)!important;backdrop-filter:blur(26px) saturate(155%)!important;border:1px solid #ffffff94!important;box-shadow:var(--bt-edge)!important;color:var(--bt-ink)!important}
+body .cabecera__barra{border-radius:100px!important;transition:background .22s,box-shadow .22s}
+body .cabecera__menu-panel{border-radius:26px!important;max-height:calc(100dvh - 100px);overflow:auto}
+body .cabecera__nav a{border-radius:40px;padding:10px 8px;letter-spacing:-.018em;transition:background .2s}
+body .cabecera__nav{gap:clamp(0px,.45vw,10px)}
+body .cabecera__nav a:is(:hover,[aria-current=location]){background:#ffffffab;color:#004e9d!important}
+body .hero-lg__velo{background:linear-gradient(90deg,rgba(13,25,42,.73),rgba(17,30,44,.39) 50%,rgba(19,24,29,.08)),linear-gradient(transparent 46%,#14192566)!important}
+body .hero-lg__texto h1{font-size:clamp(2.6rem,5.25vw,5.2rem);line-height:1.015;letter-spacing:-.055em!important;text-shadow:0 2px 18px #131c2c26}
+body .hero-lg__kicker{letter-spacing:.105em;text-transform:uppercase;font-size:.73rem;font-weight:650}
+body .hero-lg__lede{line-height:1.53;max-width:43ch;color:white}
+body .hero-lg__chips{gap:8px 14px;flex-wrap:wrap}
+body .hero-lg__chips li{padding:0!important;background:none!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;font-size:.86rem;color:white}
+body .hero-lg__chips li:before{content:'✓';margin-right:5px;color:#a6fadd}
+body .panel-flota{border-radius:32px!important;padding:clamp(15px,1.8vw,26px)}
+body .panel-flota__cab a{color:#004f9e;font-weight:600}
+body .mini-viaje{padding:13px 8px;gap:14px;border-radius:17px;transition:background .2s,scale .25s}
+body .mini-viaje__media,body .mini-viaje__media img{border-radius:14px}
+body .mini-viaje__destino{font-size:1.06rem;font-weight:650;color:#101927}
+body .mini-viaje__ruta{color:#344050}
+body .mini-viaje__chip{background:none!important;padding:0;box-shadow:none;border:0;color:#25354a}
+body .mini-viaje__chip--fecha{color:#004b96}
+body .hero-lg__datos{gap:0;background:#172334bd;border-radius:24px;padding:15px 0;color:white}
+body .hero-lg__datos .hero-dato{border:0!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;padding:0 18px;border-radius:0!important}
+body .hero-lg__datos .hero-dato+.hero-dato{border-left:1px solid #ffffff47!important}
+body .hero-lg__datos .hero-dato *{color:white!important}
+body .hero-dato__et{display:none}
+body .hero-dato__gr{font-size:1.05rem!important}
+body .hero-dato__pq{font-size:.84rem;opacity:.88}
+body :is(.btn,.bt-filters button,.cabecera__menu-btn){border-radius:999px!important;min-height:44px;touch-action:manipulation;transition:scale .3s cubic-bezier(.2,.8,.25,1.3),background .25s,box-shadow .25s!important}
+body .hero-lg__ctas .btn--claro,body .tarjeta .btn--primario{background:linear-gradient(#147de4,#005abb)!important;color:white!important;border:1px solid #ffffff54!important;box-shadow:inset 0 1px 1px #ffffff6b,0 5px 14px #003d8226!important}
+body .hero-lg__ctas .btn:not(.btn--claro){background:#12233e8f!important;color:white!important;border:1px solid #ffffff85!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body :is(.seccion--hueso,#salidas){background:var(--bt-paper)!important}
+body :is(.tarjeta,.editorial__card,.resena,.incluye__col,.itinerario-resumen__bloque){background:white!important;border:1px solid #172e450c!important;border-radius:26px!important;box-shadow:0 3px 16px #13223909!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--bt-ink)}
+body .tarjeta{overflow:hidden;transition:translate .3s,box-shadow .3s}
+body .tarjeta__cuerpo{padding:22px;gap:14px}
+body .tarjeta__destino{font-size:1.55rem;font-weight:680}
+body .tarjeta:has(.tarjeta__fecha) .tarjeta__meta span:first-child{display:none}
+body .tarjeta__fecha{background:#fff!important;color:#162338!important;border:0!important}
+body .tarjeta__ruta,body .itinerario-resumen__texto{line-height:1.6;color:#414c5b}
+body .itinerario-resumen__dias{color:var(--bt-blue);font-weight:650}
+body .galeria img{border-radius:22px}
+.bt-filters{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;margin:0 auto 30px;padding:5px;border-radius:28px;justify-content:center}
+.bt-filters button{border:none;background:none;cursor:pointer;line-height:1.2;font-family:inherit;font-size:.94rem;font-weight:600;color:#334054;padding:10px 18px}
+.bt-filters button[aria-pressed=true]{background:#005cbd;color:white;box-shadow:inset 0 1px 1px #ffffff70,0 3px 9px #005cbd2e}
+body .tarjeta[hidden]{display:none!important}
+body :is(a,button):focus-visible{outline:3px solid #0064cd!important;outline-offset:3px;box-shadow:0 0 0 3px white!important}
+@media(hover:hover){body .mini-viaje:hover,.bt-filters button[aria-pressed=false]:hover{background:#ffffff90}body .tarjeta:hover{translate:0 -4px;box-shadow:0 12px 32px #102e4914!important}}
+body :is(.btn,.mini-viaje,.cabecera__menu-btn,.bt-filters button):active{scale:.967}
+@media(max-width:900px){body .hero-lg__velo{background:linear-gradient(110deg,#102038ac,#192b4057),linear-gradient(transparent 290px,#11223999 600px)!important}body .hero-lg__texto h1{font-size:clamp(2.3rem,9.5vw,3.8rem)}body .hero-lg__chips li{font-size:.8rem}body .hero-lg__chips{gap:8px 12px}body .mini-viaje{padding:12px 0;gap:10px}body .mini-viaje__meta{flex-wrap:wrap;gap:4px 10px}body .mini-viaje__chip{font-size:.75rem}body .hero-lg__datos{grid-template-columns:1fr 1fr}.bt-filters button{padding:9px 13px}body .hero-lg__datos .hero-dato{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body *,body *::before,body *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}body .tarjeta:hover{translate:none}body :is(.btn,.mini-viaje,.cabecera__menu-btn,.bt-filters button):active{scale:1}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){body :is(.cabecera__barra,.panel-flota,.cabecera__menu-panel,.bt-filters){background:white!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}body .hero-lg__velo{background:#101b30c9!important}body .hero-lg__datos,body .hero-lg__ctas .btn:not(.btn--claro){background:#15253b!important}}
+</style>
 </head>
 <body class="{{ 'es-home' if page.url == '/' else '' }}">
 <a class="salto-al-contenido" href="#contenido">Saltar al contenido</a>
@@ -58,5 +119,36 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin=""></script>
 <script>{% include "js/mapa.js" %}</script>
 {%- endif %}
+<script>
+(()=>{
+ const grid=document.querySelector('#salidas .rejilla-viajes');
+ if(grid){
+  const months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const cards=Array.from(grid.querySelectorAll('.tarjeta'));
+  const dates=cards.map(card=>{const label=(card.querySelector('.tarjeta__fecha')?.textContent||'').toLowerCase();return months.find(m=>label.includes(m.slice(0,3).toLowerCase()))});
+  const options=months.filter(m=>dates.includes(m));
+  if(options.length>1){
+   const bar=document.createElement('div');bar.className='bt-filters';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filtrar salidas por mes');
+   const status=document.createElement('span');status.setAttribute('role','status');status.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
+   for(const month of ['Todas',...options]){
+    const b=document.createElement('button');b.type='button';b.textContent=month;b.setAttribute('aria-pressed',String(month==='Todas'));
+    b.addEventListener('click',()=>{
+     for(const other of bar.children)other.setAttribute('aria-pressed',String(other===b));
+     cards.forEach((card,i)=>{card.hidden=month!=='Todas'&&dates[i]!==month});
+     const count=cards.filter(card=>!card.hidden).length;status.textContent=count+(count===1?' salida':' salidas');
+    });bar.append(b);
+   }
+   grid.before(bar,status);
+  }
+ }
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ for(const surface of document.querySelectorAll('.cabecera__barra,.panel-flota,.bt-filters')){
+  let frame=0;
+  surface.addEventListener('pointermove',ev=>{if(reduce.matches||ev.pointerType!=='mouse'||frame)return;frame=requestAnimationFrame(()=>{frame=0;const box=surface.getBoundingClientRect();surface.style.setProperty('--light-x',(ev.clientX-box.left)+'px');surface.style.setProperty('--light-y',(ev.clientY-box.top)+'px')})},{passive:true});
+ }
+ const pairs=Array.from(document.querySelectorAll('.cabecera__nav a')).map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(p=>p[1]);
+ if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{for(const entry of entries){const a=pairs.find(p=>p[1]===entry.target)[0];if(entry.isIntersecting)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}},{rootMargin:'-18% 0px -70% 0px'});pairs.forEach(p=>obs.observe(p[1]))}
+})();
+</script>
 </body>
 </html>
