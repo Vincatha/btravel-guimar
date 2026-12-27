@@ -120,8 +120,8 @@ home:
     foto:
       # Cuando exista una foto REAL en src/assets/img/home/hero.jpg se usa a
       # sangre como fondo del hero. Mientras no exista, se ve el degradado de marca.
-      archivo: "home/hero.jpg"
-      alt: "Viajeros de B Travel Güímar disfrutando de uno de sus viajes"
+      archivo: "viajes/china-02.jpg"
+      alt: "Montañas de Zhangjiajie entre la niebla, China"
       placeholder: "FOTO VIAJERA PRINCIPAL — real, sin stock"
 
   como_trabajamos:
