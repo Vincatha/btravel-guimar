@@ -120,8 +120,8 @@ home:
     foto:
       # Cuando exista una foto REAL en src/assets/img/home/hero.jpg se usa a
       # sangre como fondo del hero. Mientras no exista, se ve el degradado de marca.
-      archivo: "viajes/china-02.jpg"
-      alt: "Montañas de Zhangjiajie entre la niebla, China"
+      archivo: "viajes/japon/japon-05.jpg"
+      alt: "La pagoda Chureito y la ladera del monte Fuji sobre el valle en Japón"
       placeholder: "FOTO VIAJERA PRINCIPAL — real, sin stock"
 
   como_trabajamos:
