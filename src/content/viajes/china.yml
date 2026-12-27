@@ -1,0 +1,144 @@
+orden: 9
+estado: "borrador"
+fuente:
+  documento: "ITINERARIO RUTA AVATAR CHINA 2027.pdf"
+  version: "Programa 2027"
+publico:
+  destino: "China"
+  titular: "China, la ruta de Avatar"
+  subtitulo: "De la Gran Muralla a las montañas de Zhangjiajie y las luces de Shanghái"
+  resumen: "Subimos entre los pilares de roca de Zhangjiajie en el ascensor Bailong, cruzamos el puente de cristal del Gran Cañón y navegamos entre las casas sobre pilotes de Fenghuang. El viaje empieza en la China imperial de Pekín y termina frente a los rascacielos de Shanghái."
+  fechas:
+    confirmado: true
+    etiqueta: "9–23 oct 2027"
+    inicio: "2027-10-09T00:00:00.000Z"
+    fin: "2027-10-23T00:00:00.000Z"
+  duracion:
+    confirmado: true
+    etiqueta: "15 días / 14 noches"
+  precio:
+    confirmado: true
+    valor: 3840
+    moneda: "EUR"
+    base: "por persona en habitación doble"
+  suplemento_individual:
+    confirmado: true
+    etiqueta: "550 €"
+    valor: 550
+  salida:
+    confirmado: true
+    lugar: "Tenerife Norte"
+  regimen_resumen:
+    confirmado: true
+    etiqueta: "Media pensión según programa, excepto el 16 de octubre"
+  plazas:
+    mostrar: false
+    estado: null
+  destacados:
+    confirmado: true
+    items:
+      - "Ciudad Prohibida, Gran Muralla y almuerzo de pato laqueado en Pekín"
+      - "Guerreros de Terracota y barrio musulmán de Xi’an"
+      - "Montañas de Avatar, ascensor Bailong, monte Tianzi y lago Baofeng"
+      - "Puente de cristal de Zhangjiajie y teleférico de Tianmen"
+      - "Furong al anochecer y paseo en barco por el río Tuojiang en Fenghuang"
+      - "Jardín Yuyuan y vistas de Pudong desde el Bund"
+  ruta_resumida:
+    confirmado: true
+    items:
+      - "Pekín"
+      - "Xi’an"
+      - "Zhangjiajie"
+      - "Furong"
+      - "Fenghuang"
+      - "Shanghái"
+  incluye:
+    confirmado: true
+    items:
+      - "Vuelos Tenerife Norte–Madrid de ida y vuelta, Madrid–Pekín vía Shanghái y Shanghái–Madrid con maleta facturada"
+      - "Traslados en Madrid y una noche de hotel con cena y desayuno"
+      - "Hoteles de 5★ en China y media pensión según programa, excepto el 16 de octubre"
+      - "Vuelo Xi’an–Zhangjiajie con maleta facturada de 20 kg"
+      - "Trenes de alta velocidad Pekín–Xi’an y Fenghuang–Shanghái, más traslados en autocar"
+      - "Visitas y entradas indicadas en el programa con guías locales de habla hispana"
+      - "Tarjeta SIM de datos para 12 días"
+      - "Acompañante de B Travel Güímar durante todo el viaje"
+  no_incluye:
+    confirmado: true
+    items:
+      - "Seguro opcional de viaje y cancelación por causas justificadas (60 €)"
+      - "Cenas salvo la indicada en Madrid y bebidas en las comidas"
+      - "Propinas para guía, chófer y maletero (5–6 € por persona y día)"
+      - "Visado si fuera necesario y entradas no especificadas"
+      - "Suplemento de habitación individual"
+  itinerario_resumen:
+    confirmado: true
+    bloques:
+      -
+        dias: "9 octubre"
+        titulo: "Primera noche en Madrid"
+        texto: "Encuentro con el acompañante de B Travel Güímar en Tenerife Norte. Vuelo a Madrid, traslado al hotel, cena y alojamiento."
+      -
+        dias: "10–11 octubre"
+        titulo: "De Madrid a Pekín"
+        texto: "Volamos a Pekín con escala en Shanghái. Llegada el día 11 y traslado al hotel."
+      -
+        dias: "12 octubre"
+        titulo: "Pekín imperial"
+        texto: "Visitamos la plaza de Tiananmén y la Ciudad Prohibida. Probamos el pato laqueado y continuamos hacia el Templo del Cielo y el Mercado de la Seda."
+      -
+        dias: "13 octubre"
+        titulo: "La Gran Muralla y el Palacio de Verano"
+        texto: "Recorremos la Gran Muralla y los jardines del Palacio de Verano. Al regresar a Pekín veremos el Nido de Pájaro y el Cubo de Agua."
+      -
+        dias: "14 octubre"
+        titulo: "Del Templo de los Lamas a Xi’an"
+        texto: "Visitamos el Templo de los Lamas y, después de almorzar, viajamos en tren de alta velocidad hasta Xi’an."
+      -
+        dias: "15 octubre"
+        titulo: "Los Guerreros de Terracota"
+        texto: "Conocemos el ejército de terracota y la antigua muralla de Xi’an. Terminamos la jornada paseando por el barrio musulmán."
+      -
+        dias: "16 octubre"
+        titulo: "Vuelo a Zhangjiajie"
+        texto: "Vuelo interno y traslado al hotel en la zona de Wulingyuan, junto a las montañas que inspiraron Avatar."
+      -
+        dias: "17 octubre"
+        titulo: "Las montañas de Avatar"
+        texto: "El ascensor Bailong nos lleva a Yuanjiajie. Recorremos el monte Tianzi con trayecto en teleférico y terminamos con un paseo en barco por el lago Baofeng."
+      -
+        dias: "18 octubre"
+        titulo: "El puente de cristal, Tianmen y Furong"
+        texto: "Cruzamos el puente de cristal del Gran Cañón de Zhangjiajie. Después del almuerzo subimos a la montaña Tianmen y continuamos a Furong para verla iluminada."
+      -
+        dias: "19 octubre"
+        titulo: "De Furong a Fenghuang"
+        texto: "Recorremos Furong y conocemos la cultura tujia. En Fenghuang navegamos por el río Tuojiang entre casas sobre pilotes y puentes históricos."
+      -
+        dias: "20 octubre"
+        titulo: "La Ciudad del Fénix"
+        texto: "Exploramos a pie las callejuelas y los puentes de Fenghuang. Tras el almuerzo, tren de alta velocidad hacia Shanghái."
+      -
+        dias: "21 octubre"
+        titulo: "El casco antiguo de Shanghái y el Bund"
+        texto: "Visitamos el Templo del Buda de Jade, el jardín Yuyuan y el casco antiguo. Por la tarde paseamos por el Bund y la calle Nanjing."
+      -
+        dias: "22–23 octubre"
+        titulo: "Shanghái y regreso a Tenerife"
+        texto: "Descubrimos Pudong, el barrio artístico de Tianzifang y la antigua concesión francesa. Vuelo de madrugada a Madrid y conexión a Tenerife Norte, con llegada prevista el día 23 a las 17:00."
+  galeria: []
+privado:
+  disponible: false
+  aviso: "Solicita a la agencia el itinerario completo, las condiciones y el calendario de pagos."
+  itinerario: []
+  vuelos: []
+  hoteles: []
+  regimen_detalle: null
+  planes_pago:
+    confirmado: false
+    plazos: []
+  notas_operativas: null
+seo:
+  title: "China desde Tenerife · octubre 2027 | B Travel Güímar"
+  description: "Subimos entre los pilares de roca de Zhangjiajie en el ascensor Bailong, cruzamos el puente de cristal del Gran Cañón y navegamos entre las casas sobre pilotes de Fenghuang. El viaje empieza en la China imperial de Pekín y termina frente a los rascacielos de Shanghái."
+  og_image: ""
