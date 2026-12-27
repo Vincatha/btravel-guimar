@@ -209,6 +209,18 @@ body .btn--claro canvas.bt-lente,body .btn--primario canvas.bt-lente{display:non
   #salidas .tarjeta__precio{left:6px;bottom:6px;padding:5px 8px;max-width:calc(100% - 12px)}
 }
 @media(max-width:319px){ #salidas .rejilla-viajes{grid-template-columns:minmax(0,1fr)}}
+
+/* El acceso de la cabecera sustituye al flotante para no cubrir la columna derecha. */
+@media(min-width:320px) and (max-width:760px){
+  body.es-home .wa-fab{display:none!important}
+  body.es-home .cabecera__acciones{gap:5px}
+  body.es-home .cabecera .cabecera__acciones .btn--wa{display:inline-flex;align-items:center;justify-content:center;min-width:44px;width:44px;height:44px;min-height:44px;padding:0;gap:0;flex:none;border-radius:50%!important}
+  body.es-home .cabecera__acciones .btn--wa svg{width:21px;height:21px}
+  body.es-home .cabecera__acciones .btn--wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  body .cabecera.scrolled,body .cabecera{width:calc(100% - 20px)!important}
+  #salidas .tarjeta__acciones .btn{min-width:0}
+  #salidas .rejilla-viajes:not(:has(.tarjeta:not([hidden]) ~ .tarjeta:not([hidden]))) .tarjeta:not([hidden]){grid-column:1/-1;justify-self:center;width:min(64%,235px)}
+}
 </style>
 </head>
 <body class="{{ 'es-home' if page.url == '/' else '' }}">
