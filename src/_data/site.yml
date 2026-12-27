@@ -120,8 +120,8 @@ home:
     foto:
       # Cuando exista una foto REAL en src/assets/img/home/hero.jpg se usa a
       # sangre como fondo del hero. Mientras no exista, se ve el degradado de marca.
-      archivo: "home/fuji-cerezos.avif"
-      alt: "El monte Fuji al atardecer con cerezos en flor y un pabellón iluminado junto al lago"
+      archivo: "home/dunas-montanas.jpg"
+      alt: "Dunas de arena frente a una cadena de montañas bajo un cielo despejado"
       placeholder: "FOTO VIAJERA PRINCIPAL — real, sin stock"
 
   como_trabajamos:
