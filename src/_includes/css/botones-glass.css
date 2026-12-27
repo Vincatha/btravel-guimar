@@ -1,49 +1,228 @@
-/* Acabado de cristal para acciones nativas; no usa el switch React de LiquidGlass. */
-.btn {
-  --glass-base: rgba(255,255,255,.88);
-  --glass-ink: var(--tinta);
-  --glass-edge: rgba(255,255,255,.72);
-  background: linear-gradient(165deg, rgba(255,255,255,.22), rgba(255,255,255,0) 48%), var(--glass-base);
-  color: var(--glass-ink);
-  border-color: var(--glass-edge);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(0,0,0,.08), 0 3px 8px rgba(20,35,65,.08), 0 10px 24px rgba(20,35,65,.08);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
-  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+/* B Travel · Controles y superficies superpuestas.
+   El color sólido es la base cuando el navegador no puede desenfocar. */
+:root {
+  --vidrio: var(--hueso);
+  --vidrio-claro: var(--blanco);
+  --vidrio-oscuro: #172437;
+  --vidrio-verde: var(--verde);
+  --luz: linear-gradient(155deg, #fff5, transparent 38%, transparent 76%, #fff2);
+  --bisel: inset 0 1px 1px #fffd, inset 1px 0 2px #fff5, inset -1px -1px 2px #fff6;
+  --sombra-vidrio: 0 2px 5px #0a1a3214, 0 14px 36px #07183026;
+  --margen-barra: max(14px, env(safe-area-inset-top));
 }
-.btn--primario { --glass-base: #304fae; --glass-ink: #fff; --glass-edge: rgba(255,255,255,.32); }
-.btn--wa { --glass-base: rgba(37,208,124,.94); --glass-ink: #08301d; --glass-edge: rgba(255,255,255,.48); }
-.btn--secundario { --glass-edge: rgba(80,100,140,.22); }
-.btn--claro { --glass-base: rgba(255,255,255,.9); --glass-ink: #263e87; }
-.btn--fantasma { --glass-base: rgba(18,27,49,.78); --glass-ink: #fff; --glass-edge: rgba(255,255,255,.55); }
-@media (hover: hover) {
-  .btn:hover {
-    background: linear-gradient(165deg, rgba(255,255,255,.27), rgba(255,255,255,0) 55%), var(--glass-base);
-    border-color: var(--glass-edge);
-    filter: brightness(1.035);
-    transform: translateY(-2px);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(0,0,0,.08), 0 5px 12px rgba(20,35,65,.1), 0 14px 28px rgba(20,35,65,.12);
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --vidrio: rgb(245 248 255 / 54%);
+    --vidrio-claro: rgb(255 255 255 / 79%);
+    --vidrio-oscuro: rgb(7 20 40 / 55%);
+    --vidrio-verde: rgb(42 221 135 / 88%);
+    --desenfoque: saturate(180%) blur(22px);
+    --desenfoque-boton: saturate(165%) blur(13px);
   }
 }
-.btn:focus-visible { outline: 3px solid #24479f; outline-offset: 4px; box-shadow: 0 0 0 3px #fff; }
-.btn:active { transform: translateY(0) scale(.97); filter: brightness(.97); }
+
+/* Barra flotante común. Las páginas de texto reservan su altura. */
+html { scroll-padding-top: calc(72px + var(--margen-barra)); }
+body:not(.es-home) { padding-top: calc(76px + var(--margen-barra)); }
+body:has(.ficha-hero--foto) { padding-top: 0; }
+.ficha-hero--foto .ficha-hero__cuerpo { padding-top: calc(100px + var(--margen-barra)); }
+.cabecera, .cabecera.scrolled, .es-home .cabecera,
+.es-home .cabecera.scrolled, .es-home .cabecera:has(.cabecera__menu-panel.abierto) {
+  position: fixed; inset: var(--margen-barra) 0 auto;
+  width: min(calc(100% - 28px), 1120px); margin-inline: auto;
+  border: 1px solid #ffffff96; border-radius: 32px;
+  background: var(--luz), var(--vidrio);
+  -webkit-backdrop-filter: var(--desenfoque, none);
+  backdrop-filter: var(--desenfoque, none);
+  box-shadow: var(--bisel), var(--sombra-vidrio);
+  transition: background-color .25s, box-shadow .25s;
+}
+body .cabecera.scrolled, body .cabecera:has(.cabecera__menu-panel.abierto) {
+  --vidrio: var(--vidrio-claro);
+}
+.cabecera .cabecera__barra {
+  max-width: none; min-height: 60px; padding-inline: var(--e3) var(--e1);
+}
+.cabecera__logo, .cabecera__nav a, .cabecera__tel, .cabecera__acciones .btn--wa {
+  min-height: 44px;
+}
+.cabecera__logo { flex-shrink: 0; }
+.cabecera__nav a { display: flex; align-items: center; padding-inline: 11px; }
+.es-home .cabecera__logo, .es-home .cabecera__tel,
+.es-home .cabecera__nav a, .es-home .cabecera__menu-btn svg { color: var(--tinta); }
+.cabecera__acciones .btn--wa { font-size: .9rem; padding-inline: 17px; }
+.cabecera__nav a:hover, .es-home .cabecera__nav a:hover,
+.es-home .cabecera.scrolled .cabecera__nav a:hover {
+  background: #ffffffa6; color: var(--azul-oscuro);
+}
+.cabecera .cabecera__menu-btn, .es-home .cabecera .cabecera__menu-btn {
+  border-radius: 50%; border-color: #fffa; background: #ffffff70;
+  box-shadow: var(--bisel), 0 2px 5px #0001;
+}
+.cabecera__menu-btn[aria-expanded=true] svg { transform: rotate(90deg); }
+.cabecera__menu-btn svg { transition: transform .3s var(--ease-spring); }
+@media (max-width: 1099px) {
+  .cabecera__nav, .cabecera__tel, .cabecera__acciones .btn--wa { display: none; }
+  .cabecera__menu-btn { display: inline-flex; }
+  .cabecera .cabecera__barra { min-height: 56px; padding-left: 18px; }
+  .cabecera__menu-panel, .cabecera__menu-panel.abierto {
+    display: block !important;
+    max-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 0; border: 0; opacity: 0; visibility: hidden;
+    transform-origin: top right; transform: scale(.97); filter: blur(4px);
+    transition: max-height .35s var(--ease-spring), opacity .2s, transform .3s var(--ease-spring),
+                filter .24s, visibility 0s .35s;
+  }
+  .cabecera__menu-panel.abierto {
+    max-height: calc(100vh - 106px); max-height: calc(100dvh - 90px - var(--margen-barra));
+    visibility: visible; opacity: 1; transform: none; filter: none; transition-delay: 0s;
+  }
+  .cabecera__menu-panel a { padding: 11px 0; font-size: 1rem; }
+  .cabecera__menu-panel a:last-child { border: 0; padding-bottom: 18px; color: var(--azul-oscuro); }
+}
+
+/* El titular de campaña y la marca conservan Kerf. La interfaz usa la fuente del sistema. */
+.panel-flota__cab h2, .mini-viaje__destino, .hero-dato__gr, .tarjeta__destino,
+.seccion__intro h2, .ficha-seccion h2, .ficha-seccion h3 {
+  font-family: var(--font-texto); font-weight: 700; letter-spacing: -.025em;
+}
+.hero-lg { padding-top: calc(82px + var(--margen-barra)); }
+.hero-lg__inner { padding-block: clamp(24px, 4vw, 52px) clamp(36px, 5vw, 64px); }
+.hero-lg__texto, .hero-lg__lado { min-width: 0; }
+.hero-lg__texto { text-shadow: 0 1px 10px #06102650; }
+.hero-lg__kicker { font: 600 .95rem/1.4 var(--font-texto); text-transform: none; letter-spacing: 0; color: white; }
+.hero-lg__lede { color: white; text-wrap: pretty; }
+.hero-lg__chips { gap: 4px 14px; margin-top: var(--e3); }
+.hero-lg__chips li {
+  padding: 0; border: 0; font-size: .875rem; font-weight: 500;
+  background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.hero-lg__chips li::before { content: "✓"; margin-right: 5px; font-weight: bold; }
+.hero-lg__ctas { text-shadow: none; gap: 12px; }
+.hero-lg__ctas .btn { padding-inline: 19px; }
+.hero-lg__ctas .btn--claro svg { display: none; }
+
+/* Un único cristal para los viajes, con dos notas al pie y divisores interiores. */
+.hero-lg__lado {
+  border-radius: var(--r-hero); border: 1px solid #fff9;
+  background: var(--luz), var(--vidrio);
+  -webkit-backdrop-filter: var(--desenfoque, none);
+  backdrop-filter: var(--desenfoque, none);
+  box-shadow: var(--bisel), var(--sombra-vidrio);
+  padding: 12px;
+}
+.panel-flota, .hero-dato {
+  background: none; box-shadow: none; border: 0; border-radius: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.panel-flota { padding: 0; overflow: visible; }
+.panel-flota::after { display: none; }
+.panel-flota__cab { align-items: center; margin: 0 10px 4px; gap: 6px; }
+.panel-flota__cab h2 { font-size: 1.18rem; line-height: 1.15; }
+.panel-flota__cab a { display: inline-flex; align-items: center; min-height: 44px; color: #173a8b; }
+.mini-viaje { grid-template-columns: 78px minmax(0,1fr); gap: 14px; padding-block: 13px; }
+.mini-viaje__media { width: 100%; height: 68px; border-radius: var(--radio-thumb); }
+.mini-viaje__destino { font-size: 1.125rem; line-height: 1.25; }
+.mini-viaje__ruta { font-size: .875rem; color: #30343b; }
+.mini-viaje__meta { margin-top: 3px; gap: 5px 12px; }
+.mini-viaje__chip { padding: 0; color: #292f37; background: none; font-size: .8125rem; line-height: 1.35; font-weight: 500; }
+.mini-viaje__chip svg { width: 14px; height: 14px; }
+.mini-viaje__chip--fecha { font-size: .875rem; color: #16336c; font-weight: 650; }
+.hero-lg__datos { gap: 0; margin: 0 10px; padding-block: 15px 6px; border-top: 1px solid #0002; }
+.hero-dato { align-content: start; padding: 0 12px 0 0; gap: 4px; }
+.hero-dato + .hero-dato { padding: 0 0 0 16px; border-left: 1px solid #0002; }
+.hero-dato__et { text-transform: none; letter-spacing: 0; font-size: .875rem; color: #30343b; font-weight: 500; }
+.hero-dato__gr { font-size: 1.125rem; }
+.hero-dato__pq { font-size: .875rem; color: #30343b; }
+.hero-lg__barra { background: var(--vidrio-claro); }
+#salidas { background: var(--hueso); }
+.rejilla-viajes { grid-template-columns: repeat(auto-fill, minmax(min(290px,100%),1fr)); gap: var(--e3); }
+.tarjeta { border-radius: var(--r-panel); }
+.tarjeta__destino { font-size: 1.5rem; }
+.tarjeta__precio, .pildora--dato, .ficha-hero--foto .pildora, .wa-fab,
+.hero-lg__ctas .btn, .hero__ctas .btn {
+  -webkit-backdrop-filter: var(--desenfoque-boton, none);
+  backdrop-filter: var(--desenfoque-boton, none);
+}
+.pildora--dato, .ficha-hero--foto .pildora {
+  border: 1px solid #fff9; background: var(--vidrio-claro); box-shadow: var(--bisel), var(--sombra);
+}
+.tarjeta__precio, a.tarjeta__precio--consultar:hover {
+  background: var(--vidrio-oscuro); box-shadow: inset 0 1px 1px #fff6, var(--sombra);
+}
+.tarjeta__precio-sub { font-size: .8125rem; color: white; }
+.tarjeta__precio-main strong { font-size: 1.18rem; }
+
+/* Acciones. Solo las que flotan sobre fotografía necesitan desenfoque. */
+.btn, .wa-fab {
+  --base: var(--blanco); --ink: var(--tinta); --edge: var(--hairline);
+  background: linear-gradient(172deg, #ffffff35, transparent 48%), var(--base);
+  color: var(--ink); border: 1px solid var(--edge);
+  box-shadow: inset 0 1px 1px #fffa, inset 0 -1px 2px #0001, var(--sombra);
+  transition: transform .2s var(--ease-out-quart), filter .18s, box-shadow .18s;
+}
+.btn--primario { --base: #3458b9; --ink: white; --edge: #fff3; }
+.btn--claro { --base: var(--vidrio-claro); --ink: #173a8b; --edge: #fffa; }
+.btn--fantasma { --base: var(--vidrio-oscuro); --ink: white; --edge: #fff8; }
+.btn--wa, .wa-fab { --base: var(--vidrio-verde); --ink: #062b1d; --edge: #fff8; }
+.wa-fab { z-index: 98; bottom: max(16px, env(safe-area-inset-bottom)); box-shadow: var(--bisel), var(--sombra-vidrio); }
+@media (hover: hover) {
+  .btn:hover, .wa-fab:hover {
+    background: linear-gradient(160deg, #ffffff40, transparent 46%), var(--base);
+    border-color: var(--edge); transform: translateY(-2px); filter: brightness(1.04);
+    box-shadow: inset 0 1px 1px #fffb, var(--sombra-vidrio);
+  }
+  .mini-viaje:hover { background: #ffffff5e; }
+}
+.btn:active, .wa-fab:active, .cabecera__menu-btn:active { transform: scale(.97); filter: brightness(.95); }
 .btn:disabled { opacity: .55; cursor: wait; transform: none; filter: none; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .btn { --glass-base: #fff; }
-  .btn--primario { --glass-base: #304fae; }
-  .btn--wa { --glass-base: #25d07c; }
-  .btn--fantasma { --glass-base: #18243d; }
+.btn:focus-visible, .mini-viaje:focus-visible, .cabecera :focus-visible {
+  outline: 3px solid #24479f; outline-offset: 2px; box-shadow: 0 0 0 2px white;
+}
+@media (min-width: 900px) and (max-width: 1050px) {
+  .hero-lg__inner { gap: 24px; grid-template-columns: 1fr 1fr; }
+  .hero-lg__ctas .btn { padding-inline: 14px; font-size: .9375rem; }
+}
+@media (max-width: 899px) {
+  .hero-lg__inner { grid-template-columns: minmax(0,1fr); max-width: 640px; }
+  .hero-lg__texto { padding-block: 16px; }
+  .hero-lg h1 { font-size: clamp(2.4rem, 9.5vw, 3.75rem); }
+  .hero-lg__velo { background: linear-gradient(155deg,#07172ece, #09183375 46%, #07132630 80%); }
+}
+@media (max-width: 560px) {
+  .contenedor { padding-inline: 18px; }
+  .hero-lg__inner { gap: 26px; padding-top: 14px; }
+  .hero-lg__texto { padding-block: 0; }
+  .hero-lg__lede, .hero-lg__ctas { margin-top: 20px; }
+  .hero-lg__chips { display: none; }
+  .hero-lg__lado { padding: 10px; }
+  .panel-flota__cab { margin-inline: 6px; }
+  .panel-flota__cab h2 { font-size: 1.05rem; }
+  .mini-viaje { padding: 12px 6px; grid-template-columns: 64px minmax(0,1fr); gap: 10px; }
+  .mini-viaje__ruta { display: none; }
+  .mini-viaje__meta { gap: 3px 9px; }
+  .hero-lg__datos { grid-template-columns: 1fr 1fr; margin-inline: 6px; }
+  .hero-dato__pq { display: none; }
+  .hero-dato__gr { font-size: 1rem; }
+  .hero-dato__et { line-height: 1.25; }
+  .wa-fab { width: 48px; height: 48px; right: 12px; bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .btn:hover, .btn:active { transition: none; transform: none; }
+  .btn, .btn:hover, .btn:active, .wa-fab, .wa-fab:hover, .tarjeta:hover,
+  .cabecera__menu-panel, .cabecera__menu-btn:active { transition: none; transform: none; filter: none; }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .btn { backdrop-filter: none; -webkit-backdrop-filter: none; --glass-base: #fff; }
-  .btn--primario { --glass-base: #304fae; }
-  .btn--wa { --glass-base: #25d07c; }
-  .btn--fantasma { --glass-base: #18243d; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root {
+    --vidrio: var(--blanco); --vidrio-claro: var(--blanco);
+    --vidrio-oscuro: #172437; --vidrio-verde: var(--verde);
+    --desenfoque: none; --desenfoque-boton: none;
+    --luz: linear-gradient(transparent, transparent); --bisel: inset 0 0 transparent;
+  }
+  .hero-lg__barra { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero-lg__velo { background: rgb(5 15 34 / 72%); }
+  .hero-lg__lado, .cabecera { outline: 1px solid var(--gris-txt); }
 }
 @media (forced-colors: active) {
-  .btn, .btn:hover { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; box-shadow: none; filter: none; backdrop-filter: none; }
-  .btn:focus-visible { outline-color: Highlight; }
+  .btn, .wa-fab, .cabecera__menu-btn { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  :focus-visible { outline-color: Highlight !important; }
 }
