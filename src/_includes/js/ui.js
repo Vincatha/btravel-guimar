@@ -147,40 +147,133 @@ SOFTWARE.
       vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
       gl_Position = vec4(p, 0., 1.);
     }`;
+  // FRAGMENT de controls/glass/runtime.ts, registro shadcn de Bilal Abdullah Gürşen
+  // https://liquidglass.onemorethink.dev/r/liquid-glass.json
+  // Textura de fotografía HTML con origen superior. Borde exterior y contenido en CSS.
   const fragment = `#version 300 es
-    precision highp float;
-    uniform sampler2D uBack;
-    uniform vec2 uHalf, uCenter, uPhoto;
-    uniform float uRadius, uBevel, uRefract, uUnit, uBlurC, uFrost;
-    uniform vec3 uTint;
-    out vec4 outColor;
-    float sdf(vec2 local) {
-      vec2 q = abs(local) - uHalf + vec2(uRadius);
-      return length(max(q,0.0)) + min(max(q.x,q.y),0.0) - uRadius;
-    }
-    void main() {
-      vec2 local = gl_FragCoord.xy / uUnit - uHalf;
-      local.y = -local.y;
-      float dist = sdf(local);
-      float h = sqrt(1.0 - pow(1.0 - pow(clamp(-dist / uBevel,0.0,1.0),0.7142857143),2.0));
-      float depth = clamp(1.0 - h, 0.0, 1.0);
-      float edge = 1.0 - smoothstep(0.0, uBevel * 0.35, -dist);
-      vec2 sdfSlope = vec2(sdf(local+vec2(1.25,0.0)),sdf(local+vec2(0.0,1.25))) - dist;
-      vec2 sdfDir = dot(sdfSlope,sdfSlope) > 0.0 ? normalize(sdfSlope) : vec2(0.0);
-      vec2 refr = -sdfDir * uRefract * pow(edge,1.6);
-      vec2 magnified = local / (1.0 + .035*h);
-      vec2 atG = uCenter + magnified + refr;
-      float disp = .12 * .35;
-      float lod = max(mix(uBlurC, 1.2, pow(edge,1.3)), 0.0);
-      vec3 glass = vec3(textureLod(uBack,(atG + refr*disp)/uPhoto,lod).r,
-                        textureLod(uBack,atG/uPhoto,lod).g,
-                        textureLod(uBack,(atG - refr*disp)/uPhoto,lod).b);
-      glass = mix(glass, uTint, uFrost * (1.0 - .52 * pow(depth,1.6)));
-      float facing = max(dot(sdfDir,normalize(vec2(-.65,-1.))),0.);
-      float rim = (1.0 - smoothstep(0.,2.4,-dist)) * (.34+.64*facing);
-      glass += vec3(.08 * edge * facing);
-      outColor = vec4(mix(glass, vec3(1.), rim),1.);
-    }`;
+precision highp float;
+precision highp sampler2D;
+uniform sampler2D uBack;
+uniform vec2 uPhoto, uHalf, uCenter, uLightDir;
+uniform float uUnit, uBevel, uRadius, uRefract, uBlurC, uFrost;
+uniform vec3 uFrostCenter;
+const float uDisp=.16, uMag=.028, uBlurE=1.1, uBlurShift=0., uInner=.12;
+const float uRim=.82, uCaustic=.45, uLightMix=.9, uTopRefl=.12;
+const vec3 uSurface=vec3(1.);
+out vec4 outColor;
+vec2 local;
+vec2 q;
+float dist;
+vec2 qH;
+float h;
+vec2 qHx;
+vec2 qHy;
+vec3 normal;
+float depth;
+float edge;
+vec2 qDx;
+vec2 qDy;
+vec2 sdfSlope;
+vec2 sdfDir;
+vec2 refr;
+vec2 origin;
+vec2 magnified;
+vec2 atG;
+vec2 uvG;
+float disp;
+vec2 atR;
+vec2 uvR;
+vec2 stR;
+float lod;
+vec4 texelR;
+vec2 uvGreen;
+vec2 stG;
+vec4 texelG;
+vec2 atB;
+vec2 uvB;
+vec2 stB;
+vec4 texelB;
+vec3 glass;
+float nx;
+float up;
+float left;
+float right;
+float down;
+float lightCos;
+float facing;
+vec3 rimCol;
+float away;
+float lean;
+float rimW;
+
+void main() {
+  vec2 uSize = uPhoto * uUnit;
+  float uDevicePx = 1.0 / uUnit;
+  vec3 uFrostEdge = mix(uFrostCenter,vec3(.85,.93,1.),.29);
+  local = gl_FragCoord.xy / uUnit - uHalf;
+  local.y = -local.y;
+  q = ( ( abs( local ) - uHalf ) + vec2( uRadius ) );
+  dist = ( ( length( max( q, 0.0 ) ) + min( max( q.x, q.y ), 0.0 ) ) - uRadius );
+
+  qH = ( ( abs( local ) - uHalf ) + vec2( uRadius ) );
+  h = sqrt( ( 1.0 - pow( ( 1.0 - pow( clamp( ( ( - ( ( length( max( qH, 0.0 ) ) + min( max( qH.x, qH.y ), 0.0 ) ) - uRadius ) ) / uBevel ), 0.0, 1.0 ), 0.7142857142857143 ) ), 2.0 ) ) );
+  qHx = ( ( abs( ( local + vec2( 1.25, 0.0 ) ) ) - uHalf ) + vec2( uRadius ) );
+  qHy = ( ( abs( ( local + vec2( 0.0, 1.25 ) ) ) - uHalf ) + vec2( uRadius ) );
+  normal = normalize( vec3( ( - ( ( vec2( ( sqrt( ( 1.0 - pow( ( 1.0 - pow( clamp( ( ( - ( ( length( max( qHx, 0.0 ) ) + min( max( qHx.x, qHx.y ), 0.0 ) ) - uRadius ) ) / uBevel ), 0.0, 1.0 ), 0.7142857142857143 ) ), 2.0 ) ) ) - h ), ( sqrt( ( 1.0 - pow( ( 1.0 - pow( clamp( ( ( - ( ( length( max( qHy, 0.0 ) ) + min( max( qHy.x, qHy.y ), 0.0 ) ) - uRadius ) ) / uBevel ), 0.0, 1.0 ), 0.7142857142857143 ) ), 2.0 ) ) ) - h ) ) / vec2( 1.25 ) ) * vec2( 42.0 ) ) ), 1.0 ) );
+  depth = clamp( ( 1.0 - h ), 0.0, 1.0 );
+  edge = 1.0 - smoothstep(0.0, uBevel*.35, -dist);
+  qDx = ( ( abs( ( local + vec2( 1.25, 0.0 ) ) ) - uHalf ) + vec2( uRadius ) );
+  qDy = ( ( abs( ( local + vec2( 0.0, 1.25 ) ) ) - uHalf ) + vec2( uRadius ) );
+  sdfSlope = vec2( ( ( ( length( max( qDx, 0.0 ) ) + min( max( qDx.x, qDx.y ), 0.0 ) ) - uRadius ) - dist ), ( ( ( length( max( qDy, 0.0 ) ) + min( max( qDy.x, qDy.y ), 0.0 ) ) - uRadius ) - dist ) );
+  sdfDir = ( dot( sdfSlope, sdfSlope ) > 0.0 ) ? normalize( sdfSlope ) : vec2( 0.0 );
+
+  refr = ( - ( ( sdfDir * vec2( uRefract ) ) * vec2( pow( edge, 1.6 ) ) ) );
+  origin = uCenter;
+  magnified = ( local * vec2( ( 1.0 / ( ( uMag * h ) + 1.0 ) ) ) );
+  atG = ( ( ( origin + magnified ) + refr ) * vec2( uUnit ) );
+  uvG = clamp( vec2( ( atG.x / uSize.x ), ( atG.y / uSize.y ) ), vec2( 0.0005, 0.0005 ), vec2( 0.9995, 0.9995 ) );
+  disp = ( uDisp * 0.35 );
+  atR = ( ( ( origin + magnified ) + ( refr * vec2( ( disp + 1.0 ) ) ) ) * vec2( uUnit ) );
+  uvR = clamp( vec2( ( atR.x / uSize.x ), ( atR.y / uSize.y ) ), vec2( 0.0005, 0.0005 ), vec2( 0.9995, 0.9995 ) );
+  stR = uvR;
+  lod = max( ( mix( uBlurC, uBlurE, pow( edge, 1.3 ) ) + uBlurShift ), 0.0 );
+  texelR = textureLod( uBack, stR, lod );
+  uvGreen = uvG;
+  stG = uvGreen;
+  texelG = textureLod( uBack, stG, lod );
+  atB = ( ( ( origin + magnified ) + ( refr * vec2( ( 1.0 - disp ) ) ) ) * vec2( uUnit ) );
+  uvB = clamp( vec2( ( atB.x / uSize.x ), ( atB.y / uSize.y ) ), vec2( 0.0005, 0.0005 ), vec2( 0.9995, 0.9995 ) );
+  stB = uvB;
+  texelB = textureLod( uBack, stB, lod );
+  glass = vec3( ( texelR.xyz + ( vec3( ( 1.0 - texelR.w ) ) * uSurface ) ).x, ( texelG.xyz + ( vec3( ( 1.0 - texelG.w ) ) * uSurface ) ).y, ( texelB.xyz + ( vec3( ( 1.0 - texelB.w ) ) * uSurface ) ).z );
+
+  nx = ( local.x / uHalf.x );
+  glass = ( glass * pow( clamp( ( vec3( 1.0 ) - ( vec3( 1.0, 1.0, 0.72 ) * vec3( ( ( ( ( (1.0 - smoothstep(-.05,.75,local.y/uHalf.y)) * ( ( nx * -0.12 ) + 1.0 ) ) * uTopRefl ) * 0.6 ) + 0.02 ) ) ) ), vec3( 0.0 ), vec3( 1.0 ) ), vec3( 0.45454545454545453 ) ) );
+
+  glass = mix( glass, mix( uFrostCenter, uFrostEdge, pow( depth, 1.6 ) ), uFrost );
+
+  up = clamp( ( - sdfDir.y ), 0.0, 1.0 );
+  left = clamp( ( - sdfDir.x ), 0.0, 1.0 );
+  right = clamp( sdfDir.x, 0.0, 1.0 );
+  down = clamp( sdfDir.y, 0.0, 1.0 );
+  glass = ( glass * vec3( pow( clamp( ( 1.0 - ( ( ( smoothstep( ( uBevel * -0.19 ), ( uBevel * -0.024 ), dist ) * ( ( ( up + ( left * 0.6 ) ) + ( right * 0.3 ) ) + ( down * 0.15 ) ) ) * uInner ) * 2.2 ) ), 0.0, 1.0 ), 0.45454545454545453 ) ) );
+  glass = ( glass * vec3( pow( clamp( ( 1.0 - ( ( ( smoothstep( ( uBevel * -0.73 ), ( uBevel * -0.13 ), dist ) * left ) * uInner ) * 2.0 ) ), 0.0, 1.0 ), 0.45454545454545453 ) ) );
+  glass = ( glass * vec3( pow( clamp( ( 1.0 - ( ( ( exp( ( - pow( abs( ( ( dist + ( uBevel * 0.45 ) ) / ( uBevel * 0.26 ) ) ), 2.0 ) ) ) * ( ( ( ( right * 0.9 ) + ( up * 0.5 ) ) + ( left * 0.4 ) ) + ( down * 0.3 ) ) ) * uInner ) * 1.5 ) ), 0.0, 1.0 ), 0.45454545454545453 ) ) );
+
+  lightCos = dot( sdfDir, uLightDir );
+  facing = clamp( lightCos, 0.0, 1.0 );
+  rimCol = mix( vec3( 1.0, 1.0, 1.0 ), mix( vec3( 0.82, 0.9, 1.08 ), vec3( 1.2, 0.95, 0.78 ), (1.0 - smoothstep(-.5,.1,nx)) ), ( down * 0.6 ) );
+  away = clamp( ( - lightCos ), 0.0, 1.0 );
+  lean = ( uLightMix * 0.4 );
+  rimCol = mix( rimCol, vec3( 0.12, 0.6, 1.2 ), ( mix( left, away, lean ) * 0.85 ) );
+  rimW = max( ( uDevicePx * 1.1 ), 1.0 );
+  glass = ( glass + ( rimCol * vec3( ( ( ( (1.0 - smoothstep(0.,rimW*1.6,abs(dist+rimW*1.8))) * mix( ( ( ( ( pow( right, 2.0 ) * exp( ( - pow( abs( ( local.y / 30.0 ) ), 2.0 ) ) ) ) * 0.9 ) + ( pow( down, 2.0 ) * 0.2 ) ) + ( pow( left, 2.0 ) * 0.55 ) ), ( ( pow( facing, 2.0 ) * 0.9 ) + ( pow( away, 2.0 ) * 0.55 ) ), lean ) ) * uRim ) + ( ( pow( clamp( ( 1.0 - normal.z ), 0.0, 1.0 ), 6.0 ) * mix( right, facing, lean ) ) * 0.02 ) ) ) ) );
+
+  glass = ( glass + ( vec3( 1.0, 0.92, 0.86 ) * vec3( ( ( smoothstep( 0.72, 0.98, depth ) * down ) * uCaustic ) ) ) );
+
+
+  outColor = vec4(clamp(glass,0.,1.),1.);
+}`;
   function renderer() {
     const buffer = document.createElement('canvas');
     const gl = buffer.getContext('webgl2', {alpha: false, antialias: false, depth: false});
@@ -198,7 +291,11 @@ SOFTWARE.
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
     gl.useProgram(program);
-    const loc = name => gl.getUniformLocation(program, name);
+    const uniforms = new Map();
+    const loc = name => {
+      if (!uniforms.has(name)) uniforms.set(name,gl.getUniformLocation(program,name));
+      return uniforms.get(name);
+    };
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -206,21 +303,32 @@ SOFTWARE.
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
     gl.generateMipmap(gl.TEXTURE_2D);
     if (gl.getError() !== gl.NO_ERROR) return null;
-    buffer.addEventListener('webglcontextlost', () => { draw = null; });
+    buffer.addEventListener('webglcontextlost', () => {
+      draw = null;
+      for (const [,layer] of surfaces) layer.remove();
+    });
     return (el, layer, tint, frost, bevel, blur) => {
       const rect = el.getBoundingClientRect();
       const bounds = photo.getBoundingClientRect();
       const cover = Math.max(bounds.width/photo.naturalWidth, bounds.height/photo.naturalHeight);
       const w = photo.naturalWidth * cover, h = photo.naturalHeight * cover;
       const [px,py] = getComputedStyle(photo).objectPosition.split(' ').map(v => parseFloat(v)/100);
-      const fixed = el.matches('.cabecera');
+      const fixed = el.matches('.cabecera__barra');
+      if (fixed) {
+        const fade = Math.max(0, Math.min(1,(bounds.bottom-rect.bottom)/110));
+        layer.style.opacity = String(fade * .64);
+        if (!fade) return;
+      }
       const cx = rect.left + rect.width/2 - bounds.left - (bounds.width-w)*px;
-      const cy = rect.top + rect.height/2 - bounds.top - (bounds.height-h)*py - (fixed ? scrollY : 0);
+      const cy = rect.top + rect.height/2 - bounds.top - (bounds.height-h)*py;
       const unit = Math.min(devicePixelRatio || 1, 1.5);
       const width = el.offsetWidth, height = el.offsetHeight;
       if (!width || !height || !Number.isFinite(cx+cy)) return;
-      layer.width = buffer.width = Math.round(width * unit);
-      layer.height = buffer.height = Math.round(height * unit);
+      const bw = Math.round(width * unit), bh = Math.round(height * unit);
+      if (buffer.width !== bw) buffer.width = bw;
+      if (buffer.height !== bh) buffer.height = bh;
+      if (layer.width !== bw) layer.width = bw;
+      if (layer.height !== bh) layer.height = bh;
       gl.viewport(0,0,buffer.width,buffer.height);
       gl.uniform2f(loc('uHalf'), width/2, height/2);
       gl.uniform2f(loc('uPhoto'), w, h);
@@ -231,7 +339,10 @@ SOFTWARE.
       gl.uniform1f(loc('uRefract'), bevel*.82);
       gl.uniform1f(loc('uBlurC'), Math.max(1,blur-Math.log2(cover)));
       gl.uniform1f(loc('uFrost'), frost);
-      gl.uniform3fv(loc('uTint'), tint);
+      gl.uniform3fv(loc('uFrostCenter'), tint);
+      const dx = fixed ? light : -.62;
+      const norm = Math.hypot(dx,1);
+      gl.uniform2f(loc('uLightDir'),dx/norm,-1/norm);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (gl.isContextLost()) return;
       layer.getContext('2d').drawImage(buffer,0,0);
@@ -251,25 +362,42 @@ SOFTWARE.
       surfaces.push([el,layer,tint,frost,bevel,blur]);
     }
   }
-  const ice = [.965,.982,1];
-  lens('.hero-lg__lado', ice, .59, 38, 4.1, .7);
-  lens('.cabecera', ice, .6, 24, 3.3, .72);
-  lens('.hero-lg__ctas .btn--claro', ice, .74, 23, 2.8, .83);
+  lens('.hero-lg__lado', [.96,.98,1], .69, 32, 4.55, .72);
   lens('.hero-lg__ctas .btn--fantasma', [.025,.065,.14], .69, 23, 2.6, .76);
   lens('.hero__ctas .btn--wa', [.16,.88,.54], .87, 22, 2.6, .6);
+  lens('.cabecera__barra', [.035,.09,.16], .58, 24, 2.85, .64);
 
-  const style = document.createElement('style');
-  style.textContent = '.cabecera.scrolled .bt-lente, .cabecera:has(.abierto) .bt-lente {display:none}';
-  document.head.append(style);
-  let draw, frame = 0, visible = false;
+  const nav = surfaces.find(([el])=>el.matches('.cabecera__barra'));
+  let draw, frame = 0, visible = false, light = -.65;
+  // Al desplazar la página, solo cambia la lente de la barra fija.
+  function updateNav() {
+    if (!nav || !draw || !visible || frame || solid.matches) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!solid.matches && draw) draw(...nav);
+    });
+  }
+  if (nav) {
+    window.addEventListener('scroll', updateNav, {passive:true});
+    nav[0].addEventListener('pointermove', e=>{
+      if (quiet.matches || e.pointerType !== 'mouse') return;
+      const rect = nav[0].getBoundingClientRect();
+      light = ((e.clientX-rect.left)/rect.width-.5)*3;
+      updateNav();
+    },{passive:true});
+    nav[0].addEventListener('pointerleave',()=>{light=-.65;updateNav()});
+  }
   function refresh() {
     cancelAnimationFrame(frame);
+    frame = 0;
     if (solid.matches) {
       for (const [,layer] of surfaces) layer.remove();
       return;
     }
+    if (!visible && nav) nav[1].style.opacity = '0';
     if (!visible || !photo.complete || !photo.naturalWidth) return;
     frame = requestAnimationFrame(() => {
+      frame = 0;
       try {
         if (draw === undefined) draw = renderer();
         if (draw) for (const args of surfaces) draw(...args);
@@ -281,7 +409,7 @@ SOFTWARE.
   }
   const resize = new ResizeObserver(refresh);
   resize.observe(photo);
-  for (const [el] of surfaces) if (!el.matches('.cabecera')) resize.observe(el);
+  for (const [el] of surfaces) resize.observe(el);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(photo);
   photo.addEventListener('load', () => { draw = undefined; refresh(); });
   solid.addEventListener('change', refresh);
