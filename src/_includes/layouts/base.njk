@@ -104,6 +104,16 @@ body .mini-viaje__ruta{color:#344050}
 body .mini-viaje__chip{background:none!important;padding:0;box-shadow:none;border:0;color:#25354a}
 body .mini-viaje__chip--fecha{color:#004b96}
 body .hero-dato__et{display:none}
+@media(max-width:600px){
+  body .hero-lg__lado .hero-dato__et{display:block;color:#344050;font-size:clamp(.72rem,3.2vw,.82rem);letter-spacing:-.01em;font-weight:500;line-height:1.35;text-transform:none}
+  body .hero-lg__lado .hero-dato__gr{font-size:clamp(.9rem,4vw,1.03rem)!important}
+  body .hero-lg__lado .hero-dato__pq{display:none}
+  body .hero-lg__lado .hero-lg__datos{padding-block:16px 19px}
+}
+@media(max-width:365px){body .hero-lg__lado{--gutter:14px}body .hero-lg__lado .panel-flota__cab h2{font-size:.96rem}body .hero-lg__lado .panel-flota__cab a{font-size:.8rem}}
+@media(prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference){
+  body.es-home .cabecera:not(.scrolled) .cabecera__barra:has(> .bt-lente){background:linear-gradient(175deg,#ffffff1c,transparent 35%,#ffffff07),rgba(8,24,41,.32)!important}
+}
 body .hero-dato__gr{font-size:1.05rem!important}
 body .hero-dato__pq{font-size:.84rem;opacity:.88}
 body :is(.btn,.bt-filters button,.cabecera__menu-btn){border-radius:999px!important;min-height:44px;touch-action:manipulation;transition:scale .3s cubic-bezier(.2,.8,.25,1.3),background .25s,box-shadow .25s!important}
