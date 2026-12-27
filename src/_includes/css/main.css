@@ -894,6 +894,7 @@ dialog.modal::backdrop { background: rgba(20,22,28,.45); }
 .ficha-hero__banner { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .ficha-hero__banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,22,28,.88), rgba(10,22,28,.68) 58%, rgba(10,22,28,.28)); }
 .ficha-hero__banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.ficha-hero__banner img[src$="/alsacia-01.avif"] { object-position: center 77%; }
 .ficha-hero--foto .ficha-hero__cuerpo { min-height: 460px; --gris-txt: #edf0f2; }
 .ficha-hero--foto h1 { color: #fff; }
 .ficha-hero--foto .pildora { background: #fff; color: #1d1d1f; }
