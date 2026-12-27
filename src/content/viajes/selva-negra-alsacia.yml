@@ -1,0 +1,124 @@
+orden: 7.5
+estado: "borrador"
+fuente:
+  documento: "SELVA NEGRA.pdf"
+  version: "Programa 2027"
+publico:
+  destino: "Selva Negra y Alsacia"
+  titular: "Nos vamos a la Selva Negra y Alsacia"
+  subtitulo: "Los pueblos de la Ruta del Vino, los bosques de Alemania y las cataratas del Rin"
+  resumen: "Cuatro noches en Colmar y tres en Friburgo para recorrer tres países sin cambiar de hotel cada día. Brindaremos entre viñedos alsacianos, navegaremos por los canales de Estrasburgo y seguiremos el curso del Rin hasta sus cataratas en Suiza."
+  fechas:
+    confirmado: true
+    etiqueta: "10–17 jun 2027"
+    inicio: "2027-06-10T00:00:00.000Z"
+    fin: "2027-06-17T00:00:00.000Z"
+  duracion:
+    confirmado: true
+    etiqueta: "8 días / 7 noches"
+  precio:
+    confirmado: true
+    valor: 2190
+    moneda: "EUR"
+    base: "por persona en habitación doble"
+  suplemento_individual:
+    confirmado: true
+    etiqueta: "490 €"
+    valor: 490
+  salida:
+    confirmado: true
+    lugar: "Tenerife Sur"
+  regimen_resumen:
+    confirmado: true
+    etiqueta: "7 desayunos, 6 almuerzos y 3 cenas"
+  plazas:
+    mostrar: false
+    estado: null
+  destacados:
+    confirmado: true
+    items:
+      - "Casas de entramado de madera y degustación de vinos en Alsacia"
+      - "Paseo en barco por los canales de Estrasburgo"
+      - "Cascadas de Triberg y lago Titisee en plena Selva Negra"
+      - "Cataratas del Rin y casco histórico de Schaffhausen"
+  ruta_resumida:
+    confirmado: true
+    items:
+      - "Colmar"
+      - "Eguisheim"
+      - "Estrasburgo"
+      - "Ruta del Vino"
+      - "Triberg"
+      - "Titisee"
+      - "Friburgo"
+      - "Baden-Baden"
+      - "Cataratas del Rin"
+      - "Schaffhausen"
+  incluye:
+    confirmado: true
+    items:
+      - "Vuelos directos Tenerife Sur–Basilea de ida y vuelta con maleta facturada"
+      - "Autocar con aire acondicionado y guías locales de habla hispana"
+      - "Hoteles céntricos de 4★ en Colmar y Friburgo"
+      - "7 desayunos, 6 almuerzos y 3 cenas"
+      - "Visitas del programa, degustación de vinos alsacianos y paseo en barco en Estrasburgo"
+      - "Entrada a las cascadas de Triberg y excursión a las cataratas del Rin"
+      - "Acompañante de B Travel Güímar durante todo el viaje"
+  no_incluye:
+    confirmado: true
+    items:
+      - "Seguro opcional de viaje y cancelación (30 €)"
+      - "Bebidas en las comidas y posibles tasas turísticas en destino"
+      - "Servicios no especificados como incluidos"
+      - "Suplemento de habitación individual"
+  itinerario_resumen:
+    confirmado: true
+    bloques:
+      -
+        dias: "10 junio"
+        titulo: "De Tenerife a Colmar"
+        texto: "Vuelo directo de Tenerife Sur a Basilea, previsto de 17:25 a 22:40. Traslado a Colmar, nuestra base para descubrir Alsacia."
+      -
+        dias: "11 junio"
+        titulo: "Colmar y Eguisheim"
+        texto: "Recorremos las calles y plazas de Colmar y Eguisheim. Después del almuerzo, degustamos vinos alsacianos y disfrutamos de tiempo libre."
+      -
+        dias: "12 junio"
+        titulo: "Estrasburgo desde sus canales"
+        texto: "Visita guiada por el centro de Estrasburgo. Tras el almuerzo, un paseo en barco nos permite ver la ciudad desde el agua. Regreso a Colmar y cena libre."
+      -
+        dias: "13 junio"
+        titulo: "Tres pueblos de la Ruta del Vino"
+        texto: "Con un guía local visitamos Ribeauvillé, Riquewihr y Kaysersberg, entre viñedos y fachadas de colores. Almuerzo en restaurante y última noche en Colmar."
+      -
+        dias: "14 junio"
+        titulo: "Cascadas de Triberg y lago Titisee"
+        texto: "Nos adentramos en la Selva Negra para conocer las cascadas de Triberg y el lago Titisee. Tras el almuerzo continuamos a Friburgo, donde cenaremos en el hotel."
+      -
+        dias: "15 junio"
+        titulo: "Baden-Baden y Friburgo"
+        texto: "Descubrimos la ciudad termal de Baden-Baden y volvemos a Friburgo para disfrutar de la tarde libre. Cena en el hotel."
+      -
+        dias: "16 junio"
+        titulo: "Las cataratas del Rin y Schaffhausen"
+        texto: "Cruzamos a Suiza para visitar las cataratas del Rin y Schaffhausen. Regreso a Friburgo con tiempo libre y cena en el hotel."
+      -
+        dias: "17 junio"
+        titulo: "Regreso a Tenerife"
+        texto: "Después del desayuno, traslado a Basilea. Vuelo directo a Tenerife Sur con salida prevista a las 12:55 y llegada a las 16:35."
+  galeria: []
+privado:
+  disponible: false
+  aviso: "Solicita a la agencia el itinerario completo, las condiciones y el calendario de pagos."
+  itinerario: []
+  vuelos: []
+  hoteles: []
+  regimen_detalle: null
+  planes_pago:
+    confirmado: false
+    plazos: []
+  notas_operativas: null
+seo:
+  title: "Selva Negra y Alsacia desde Tenerife · junio 2027 | B Travel Güímar"
+  description: "Cuatro noches en Colmar y tres en Friburgo para recorrer tres países sin cambiar de hotel cada día. Brindaremos entre viñedos alsacianos, navegaremos por los canales de Estrasburgo y seguiremos el curso del Rin hasta sus cataratas en Suiza."
+  og_image: ""
