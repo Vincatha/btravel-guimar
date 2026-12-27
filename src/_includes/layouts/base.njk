@@ -152,6 +152,63 @@ body main .tarjeta__meta span:first-child{display:inline-flex}
 body main .tarjeta:has(.tarjeta__fecha) .tarjeta__meta span:first-child{display:none}
 @media(max-width:600px){body .hero-lg__texto h1{font-size:clamp(2.3rem,10vw,3.2rem)}body .cabecera__menu-btn{min-width:44px}body .bt-filters{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-radius:24px}body .bt-filters button{padding:8px 3px;font-size:.86rem}body .bt-filters button:first-child{grid-column:1/-1}}
 body .btn--claro canvas.bt-lente,body .btn--primario canvas.bt-lente{display:none!important}
+
+/* Catálogo: brillo suave sobre las fotos; texto oscuro también en zonas de sombra. */
+#salidas .tarjeta__precio {
+  color:#102238; border:1px solid #ffffffb3; border-radius:18px;
+  background:linear-gradient(158deg,#ffffffad,transparent 55%),linear-gradient(180deg,#ffffff36 0%,#ffffff0d 48%,#b4d4ec22 53%,#ffffff47 100%),rgba(232,243,250,.73);
+  -webkit-backdrop-filter:blur(15px) saturate(155%);backdrop-filter:blur(15px) saturate(155%);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px #ffffff9e,0 2px 8px #08172725,0 6px 18px #091a2d15;
+  padding:8px 14px;max-width:calc(100% - 20px);text-shadow:none;
+}
+#salidas .tarjeta__precio :is(.tarjeta__precio-main,strong,.tarjeta__precio-sub){color:inherit;text-shadow:none;opacity:1}
+#salidas .tarjeta__precio-main{font-weight:550;letter-spacing:-.01em}
+#salidas .tarjeta__precio-main strong{font-weight:760;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#salidas .tarjeta__precio-sub{white-space:normal}
+#salidas .bt-price-note{display:none}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){#salidas .tarjeta__precio{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(max-width:900px){
+  html{scroll-padding-top:64px}
+  body .cabecera{top:8px!important;width:calc(100% - 20px)}
+  body .cabecera.scrolled{top:3px!important}
+  body .cabecera .cabecera__barra{min-height:50px;padding:0 4px 0 16px}
+  body .cabecera.scrolled .cabecera__barra{min-height:48px}
+  body .cabecera .cabecera__menu-btn{width:44px;height:44px;min-height:44px}
+  body .cabecera .cabecera__menu-panel.abierto{max-height:calc(100dvh - 78px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media(min-width:320px) and (max-width:760px){
+  #salidas>.contenedor{padding-inline:clamp(10px,3vw,18px)}
+  #salidas .rejilla-viajes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(9px,2.7vw,16px)}
+  #salidas .tarjeta{min-width:0;border-radius:20px!important;box-shadow:0 3px 12px #11243f0a!important}
+  #salidas .tarjeta__media{aspect-ratio:1.16;min-height:132px;flex:none;width:100%}
+  #salidas .tarjeta__fecha{top:8px;left:8px;padding:5px 8px;gap:4px;font-size:clamp(.6875rem,3vw,.8125rem);font-weight:650;line-height:1.22;letter-spacing:-.012em;background:#fffffff2!important;max-width:calc(100% - 16px);white-space:normal}
+  #salidas .tarjeta__fecha svg{width:1em;height:1em;flex:none}
+  #salidas .tarjeta__precio{bottom:8px;left:8px;max-width:calc(100% - 16px);padding:5px 10px;border-radius:16px;gap:0}
+  #salidas .bt-same-rate .tarjeta__precio{border-radius:40px}
+  #salidas .tarjeta__precio-main{font-size:.75rem;line-height:1.15;white-space:normal}
+  #salidas .tarjeta__precio-main strong{font-size:clamp(1rem,4.35vw,1.17rem);white-space:nowrap}
+  #salidas .tarjeta__precio-sub{font-size:.7rem;line-height:1.2}
+  #salidas .bt-same-rate .tarjeta__precio-sub{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #salidas .bt-price-note{display:block;color:#465469;font-size:.82rem;line-height:1.4;margin:0 auto 16px;text-align:center}
+  #salidas .bt-filters{margin-bottom:14px}
+  #salidas .tarjeta__cuerpo{padding:12px clamp(10px,2.85vw,16px) 11px;gap:9px;min-width:0;flex:1;display:flex;flex-direction:column}
+  #salidas .tarjeta__destino{font-size:clamp(1.05rem,4.6vw,1.27rem);letter-spacing:-.035em;line-height:1.13;text-wrap:balance;overflow-wrap:anywhere}
+  #salidas .tarjeta__ruta{display:none}
+  #salidas .tarjeta__meta{margin: auto 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;color:#425066;font-size:clamp(.74rem,3.15vw,.865rem);line-height:1.32}
+  #salidas .tarjeta__meta span{min-width:0;gap:5px;white-space:normal}
+  #salidas .tarjeta__meta svg{width:1.1em;height:1.1em;flex:none}
+  #salidas .tarjeta__acciones{padding:2px 0 0;margin:0}
+  #salidas .tarjeta__acciones .btn{font-size:.9rem;letter-spacing:-.01em;line-height:1.2;min-height:44px;padding:9px 5px;width:100%;box-shadow:0 2px 5px #003d8215!important}
+}
+@media(min-width:320px) and (max-width:365px){
+  #salidas .tarjeta__cuerpo{padding:11px 8px 9px}
+  #salidas .tarjeta__meta{font-size:.72rem}
+  #salidas .tarjeta__meta span{gap:3px}
+  #salidas .tarjeta__meta svg{display:none}
+  #salidas .tarjeta__fecha{left:6px;top:6px;padding:5px 7px;max-width:calc(100% - 12px)}
+  #salidas .tarjeta__precio{left:6px;bottom:6px;padding:5px 8px;max-width:calc(100% - 12px)}
+}
+@media(max-width:319px){#salidas .rejilla-viajes{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="{{ 'es-home' if page.url == '/' else '' }}">
@@ -196,6 +253,16 @@ body .btn--claro canvas.bt-lente,body .btn--primario canvas.bt-lente{display:non
    }
    grid.before(bar,status);
   }
+  // Mostrar la condición una sola vez en la vista compacta si todas coinciden.
+  const rates=cards.map(card=>card.querySelector('.tarjeta__precio-sub')?.textContent.trim());
+  if(rates[0] && rates.every(rate=>rate===rates[0])){
+   const note=document.createElement('p');
+   note.className='bt-price-note';
+   note.textContent='Precios '+rates[0]+'.';
+   grid.before(note);
+   grid.classList.add('bt-same-rate');
+  }
+
  }
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  for(const surface of document.querySelectorAll('.cabecera__barra,.hero-lg__lado,.bt-filters')){
