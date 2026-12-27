@@ -10,20 +10,20 @@ fuente:
     contacto directo.
 publico:
   destino: Turquía
-  titular: Nos vamos a Turquía en abril
+  titular: Nos vamos a Turquía en septiembre
   subtitulo: Capadocia, Konya, Pamukkale, Éfeso y Estambul
   resumen: >
-    Nueve días cruzando Turquía en grupo y con acompañante desde Güímar: los valles y las chimeneas de hadas
+    Diez días cruzando Turquía en grupo y con acompañante desde Güímar: los valles y las chimeneas de hadas
     de la Capadocia, el Museo de Mevlana en Konya, las terrazas blancas de Pamukkale, la ciudad antigua de
     Éfeso y tres noches en Estambul, entre Europa y Asia.
   fechas:
     confirmado: true
-    etiqueta: 14–22 abr 2027
-    inicio: 2027-04-14T00:00:00.000Z
-    fin: 2027-04-22T00:00:00.000Z
+    etiqueta: 20–29 sep 2027
+    inicio: 2027-09-20T00:00:00.000Z
+    fin: 2027-09-29T00:00:00.000Z
   duracion:
     confirmado: true
-    etiqueta: 9 días / 8 noches
+    etiqueta: 10 días / 9 noches
   precio:
     confirmado: true
     valor: 2190
@@ -70,7 +70,7 @@ publico:
         Vuelo Madrid – Kayseri con escala (ida) y vuelo directo Estambul – Madrid (vuelta), con maleta
         facturada
       - Autocar con A/C durante todo el recorrido
-      - 8 noches en hoteles de 4★ y 5★
+      - Alojamiento en hoteles de 4★ y 5★
       - Régimen de pensión completa
       - Guías locales de habla hispana
       - Todas las visitas indicadas en el itinerario
@@ -133,6 +133,9 @@ publico:
           El Palacio de Topkapi, el distrito de Pera y Gálata, la plaza Taksim y la avenida İstiklal, la
           Mezquita de Süleymaniye y tiempo libre en el Gran Bazar.
       - dias: Día 9
+        titulo: Programa por confirmar
+        texto: Consulta con la agencia los detalles de esta jornada.
+      - dias: Día 10
         titulo: Regreso a Tenerife
         texto: >-
           Traslado al aeropuerto de Estambul y vuelo a Madrid; recogida de equipaje y vuelo directo de Madrid
@@ -169,9 +172,9 @@ privado:
     plazos: []
   notas_operativas: null
 seo:
-  title: Viaje a Turquía desde Tenerife · abril 2027 | B Travel Güímar
+  title: Viaje a Turquía desde Tenerife · septiembre 2027 | B Travel Güímar
   description: >
-    Nueve días cruzando Turquía en grupo y con acompañante desde Güímar: los valles y las chimeneas de hadas
+    Diez días cruzando Turquía en grupo y con acompañante desde Güímar: los valles y las chimeneas de hadas
     de la Capadocia, el Museo de Mevlana en Konya, las terrazas blancas de Pamukkale, la ciudad antigua de
     Éfeso y tres noches en Estambul, entre Europa y Asia.
   og_image: viajes/turquia/og-turquia.jpg
