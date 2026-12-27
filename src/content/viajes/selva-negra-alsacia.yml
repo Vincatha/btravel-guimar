@@ -1,5 +1,5 @@
 orden: 7.5
-estado: "borrador"
+estado: "publicado"
 fuente:
   documento: "SELVA NEGRA.pdf"
   version: "Programa 2027"
@@ -106,7 +106,17 @@ publico:
         dias: "17 junio"
         titulo: "Regreso a Tenerife"
         texto: "Después del desayuno, traslado a Basilea. Vuelo directo a Tenerife Sur con salida prevista a las 12:55 y llegada a las 16:35."
-  galeria: []
+  galeria:
+    - archivo: viajes/alsacia-01.jpg
+      alt: Canal de Colmar con un puente florido y casas de colores
+    - archivo: viajes/alsacia-02.jpg
+      alt: Casas de Wolfach junto al río Kinzig en la Selva Negra
+    - archivo: viajes/alsacia-03.jpg
+      alt: Edificio iluminado sobre un acantilado boscoso al atardecer
+    - archivo: viajes/alsacia-04.jpg
+      alt: Árboles de la Selva Negra reflejados en el lago
+    - archivo: viajes/alsacia-05.jpg
+      alt: Pueblo de Alsacia rodeado de viñedos
 privado:
   disponible: false
   aviso: "Solicita a la agencia el itinerario completo, las condiciones y el calendario de pagos."
@@ -121,4 +131,4 @@ privado:
 seo:
   title: "Selva Negra y Alsacia desde Tenerife · junio 2027 | B Travel Güímar"
   description: "Cuatro noches en Colmar y tres en Friburgo para recorrer tres países sin cambiar de hotel cada día. Brindaremos entre viñedos alsacianos, navegaremos por los canales de Estrasburgo y seguiremos el curso del Rin hasta sus cataratas en Suiza."
-  og_image: ""
+  og_image: viajes/alsacia-01.jpg
