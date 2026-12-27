@@ -1,5 +1,5 @@
 # Actualizado con el itinerario aportado por la agencia el 13 de septiembre de 2026.
-orden: 9
+orden: 5.5
 estado: publicado
 fuente:
   documento: ITINERARIO ASTURIAS.pdf
@@ -10,7 +10,7 @@ fuente:
     contacto directo.
 publico:
   destino: Asturias
-  titular: Nos vamos a Asturias en abril
+  titular: Nos vamos a Asturias en mayo
   subtitulo: Oviedo, Covadonga, los Lagos, Gijón y la Playa de las Catedrales
   resumen: >
     Seis días recorriendo Asturias en grupo y con acompañante desde Güímar, con base en Oviedo: Cudillero y su
@@ -18,9 +18,9 @@ publico:
     la Playa de las Catedrales. Vuelo directo desde Tenerife Norte.
   fechas:
     confirmado: true
-    etiqueta: 15–20 abr 2027
-    inicio: 2027-04-15T00:00:00.000Z
-    fin: 2027-04-20T00:00:00.000Z
+    etiqueta: 1–6 may 2027
+    inicio: 2027-05-01T00:00:00.000Z
+    fin: 2027-05-06T00:00:00.000Z
   duracion:
     confirmado: true
     etiqueta: 6 días / 5 noches
@@ -140,7 +140,7 @@ privado:
     plazos: []
   notas_operativas: null
 seo:
-  title: Viaje a Asturias desde Tenerife · abril 2027 | B Travel Güímar
+  title: Viaje a Asturias desde Tenerife · mayo 2027 | B Travel Güímar
   description: >
     Seis días recorriendo Asturias en grupo y con acompañante desde Güímar, con base en Oviedo: Cudillero y su
     puerto, el santuario de Covadonga y los Lagos, Cangas de Onís, Gijón y, ya en la costa de Lugo, Ribadeo y
