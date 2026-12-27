@@ -47,7 +47,7 @@ body main h3{letter-spacing:-.025em}
 body main :is(.seccion,.ficha-seccion){padding-block:clamp(48px,6.4vw,96px)}
 body :is(.cabecera__barra,.panel-flota,.cabecera__menu-panel,.bt-filters){background:radial-gradient(260px circle at var(--light-x,12%) var(--light-y,0%),#ffffff50,transparent),var(--bt-glass)!important;-webkit-backdrop-filter:blur(26px) saturate(155%)!important;backdrop-filter:blur(26px) saturate(155%)!important;border:1px solid #ffffff94!important;box-shadow:var(--bt-edge)!important;color:var(--bt-ink)!important}
 body .cabecera__barra{border-radius:100px!important;transition:background .22s,box-shadow .22s}
-body .cabecera__menu-panel{border-radius:26px!important;max-height:calc(100dvh - 100px);overflow:auto}
+body .cabecera__menu-panel{border-radius:26px!important}
 body .cabecera__nav a{border-radius:40px;padding:10px 8px;letter-spacing:-.018em;transition:background .2s}
 body .cabecera__nav{gap:clamp(0px,.45vw,10px)}
 body .cabecera__nav a:is(:hover,[aria-current=location]){background:#ffffffab;color:#004e9d!important}
@@ -96,6 +96,20 @@ body :is(.btn,.mini-viaje,.cabecera__menu-btn,.bt-filters button):active{scale:.
 @media(max-width:900px){body .hero-lg__velo{background:linear-gradient(110deg,#102038ac,#192b4057),linear-gradient(transparent 290px,#11223999 600px)!important}body .hero-lg__texto h1{font-size:clamp(2.3rem,9.5vw,3.8rem)}body .hero-lg__chips li{font-size:.8rem}body .hero-lg__chips{gap:8px 12px}body .mini-viaje{padding:12px 0;gap:10px}body .mini-viaje__meta{flex-wrap:wrap;gap:4px 10px}body .mini-viaje__chip{font-size:.75rem}body .hero-lg__datos{grid-template-columns:1fr 1fr}.bt-filters button{padding:9px 13px}body .hero-lg__datos .hero-dato{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body *,body *::before,body *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}body .tarjeta:hover{translate:none}body :is(.btn,.mini-viaje,.cabecera__menu-btn,.bt-filters button):active{scale:1}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){body :is(.cabecera__barra,.panel-flota,.cabecera__menu-panel,.bt-filters){background:white!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}body .hero-lg__velo{background:#101b30c9!important}body .hero-lg__datos,body .hero-lg__ctas .btn:not(.btn--claro){background:#15253b!important}}
+
+body .cabecera__menu-panel:not(.abierto){max-height:0!important;overflow:hidden!important;border:0!important;pointer-events:none}
+body .cabecera__menu-panel.abierto{padding:0 20px;margin-top:6px;background:#fffffffa!important}
+body .hero-lg__lado{padding:0!important;background:none!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;display:grid;gap:14px}
+body .hero-lg__datos{margin:0!important}
+body .hero-lg__ctas .btn--claro,body .tarjeta .btn--primario{--base:#005cbd!important;--ink:white!important;background:#005cbd!important;color:#fff!important}
+body .hero-lg__ctas .btn--claro::before,body .tarjeta .btn--primario::before,body .hero-lg__ctas .btn--claro::after,body .tarjeta .btn--primario::after{content:none!important}
+body .hero-lg__ctas .btn--claro:hover,body .tarjeta .btn--primario:hover{background:#004e9f!important}
+body .mini-viaje__ruta{white-space:normal;line-height:1.35;overflow:visible}
+body .mini-viaje__meta{gap:6px 10px;flex-wrap:wrap}
+body .mini-viaje__chip{font-size:.77rem}
+body main .tarjeta__meta span:first-child{display:inline-flex}
+body main .tarjeta:has(.tarjeta__fecha) .tarjeta__meta span:first-child{display:none}
+@media(max-width:600px){body .panel-flota{padding:17px 16px}body .hero-lg__texto h1{font-size:clamp(2.3rem,10vw,3.2rem)}body .cabecera__menu-btn{min-width:44px}body .bt-filters{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-radius:24px}body .bt-filters button{padding:8px 3px;font-size:.86rem}body .bt-filters button:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body class="{{ 'es-home' if page.url == '/' else '' }}">
