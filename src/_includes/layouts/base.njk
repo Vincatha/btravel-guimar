@@ -221,6 +221,24 @@ body .btn--claro canvas.bt-lente,body .btn--primario canvas.bt-lente{display:non
   #salidas .tarjeta__acciones .btn{min-width:0}
   #salidas .rejilla-viajes:not(:has(.tarjeta:not([hidden]) ~ .tarjeta:not([hidden]))) .tarjeta:not([hidden]){grid-column:1/-1;justify-self:center;width:min(64%,235px)}
 }
+
+/* Las cuatro razones para viajar con la agencia siguen la cuadrícula de salidas. */
+@media (max-width:760px){
+  #por-que>.contenedor{padding-inline:clamp(10px,3vw,18px)}
+  #por-que .seccion__intro{margin-bottom:22px;padding-inline:5px}
+  #por-que .seccion__intro p{margin-top:10px;font-size:1rem;line-height:1.45}
+  #por-que .editorial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(9px,2.7vw,16px);align-items:stretch}
+  #por-que .editorial__card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border-radius:20px!important;box-shadow:0 3px 12px #11243f0a!important}
+  #por-que .editorial__media{position:relative;width:100%;min-height:0;aspect-ratio:3/2;flex:none;overflow:hidden}
+  #por-que .editorial__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  #por-que .editorial__card:nth-child(2) img{object-position:50% 32%}
+  #por-que .editorial__cuerpo{display:block;min-width:0;padding:clamp(10px,3vw,16px);overflow-wrap:anywhere}
+  #por-que .editorial__cuerpo h3{margin:0 0 7px;font-size:clamp(1rem,4.1vw,1.15rem);font-weight:680;line-height:1.15;letter-spacing:-.03em;text-wrap:balance;color:#142237}
+  #por-que .editorial__cuerpo p{margin:0;color:#414c5b;font-size:clamp(.84375rem,3.55vw,.96rem);line-height:1.4;text-wrap:pretty}
+}
+@media(max-width:319px){
+  #por-que .editorial{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body class="{{ 'es-home' if page.url == '/' else '' }}">
