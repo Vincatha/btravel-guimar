@@ -226,3 +226,10 @@ body .cabecera.scrolled, body .cabecera:has(.cabecera__menu-panel.abierto) {
   .btn, .wa-fab, .cabecera__menu-btn { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
   :focus-visible { outline-color: Highlight !important; }
 }
+
+/* El mapa no debe imponer su ancho mínimo a la columna de contacto. */
+.contacto > * { min-width: 0; }
+.cabecera__menu-btn[aria-expanded=true] svg { display: none; }
+.cabecera__menu-btn[aria-expanded=true]::after {
+  content: "×"; font: 400 1.75rem/1 var(--font-texto); color: var(--tinta);
+}
