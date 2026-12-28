@@ -239,6 +239,8 @@ body .btn--claro canvas.bt-lente,body .btn--primario canvas.bt-lente{display:non
 @media(max-width:319px){
   #por-que .editorial{grid-template-columns:minmax(0,1fr)}
 }
+/* Mantener los controles de Leaflet dentro del mapa, bajo la navegación. */
+#mapa-oficina{isolation:isolate;position:relative;z-index:0}
 </style>
 </head>
 <body class="{{ 'es-home' if page.url == '/' else '' }}">
