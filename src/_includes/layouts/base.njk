@@ -241,6 +241,9 @@ body .btn--claro canvas.bt-lente,body .btn--primario canvas.bt-lente{display:non
 }
 /* Mantener los controles de Leaflet dentro del mapa, bajo la navegación. */
 #mapa-oficina{isolation:isolate;position:relative;z-index:0}
+
+body .itinerario-resumen{background:transparent;box-shadow:none;border-radius:0;overflow:visible;gap:clamp(12px,1.3vw,18px)}
+body .itinerario-resumen>.itinerario-resumen__bloque{border:0!important;border-radius:clamp(17px,2vw,24px)!important;box-shadow:0 2px 8px #13223908!important}
 </style>
 </head>
 <body class="{{ 'es-home' if page.url == '/' else '' }}">
